@@ -89,7 +89,7 @@ func (m *Migrator) buildAdminMap() error {
 }
 
 func (m *Migrator) ensureMigrationTag() (*intercom.Tag, error) {
-	tagName := "letsbuild-migration"
+	tagName := "migration"
 	tags, err := m.DestClient.ListTags()
 	if err != nil {
 		return nil, err
