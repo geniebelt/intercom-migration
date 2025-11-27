@@ -39,11 +39,16 @@ type ContactList struct {
 }
 
 type Pages struct {
-	Type       string `json:"type"`
-	Next       string `json:"next,omitempty"`
-	Page       int    `json:"page"`
-	PerPage    int    `json:"per_page"`
-	TotalPages int    `json:"total_pages"`
+	Type       string               `json:"type"`
+	Next       *StartingAfterPaging `json:"next,omitempty"`
+	Page       int                  `json:"page"`
+	PerPage    int                  `json:"per_page"`
+	TotalPages int                  `json:"total_pages"`
+}
+
+type StartingAfterPaging struct {
+	PerPage       int    `json:"per_page"`
+	StartingAfter string `json:"starting_after"`
 }
 
 type ConversationSource struct {
@@ -104,8 +109,9 @@ type SearchQuery struct {
 }
 
 type Pagination struct {
-	PerPage int `json:"per_page,omitempty"`
-	Page    int `json:"page,omitempty"`
+	PerPage       int    `json:"per_page,omitempty"`
+	Page          int    `json:"page,omitempty"`
+	StartingAfter string `json:"starting_after,omitempty"`
 }
 
 type CreateConversationRequest struct {

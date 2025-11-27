@@ -238,10 +238,11 @@ func runAll(m *migration.Migrator) {
 	}
 
 	// Iterate pages
+	var startingAfter string
 	page := 1
 	for {
 		fmt.Printf("Fetching page %d of users...\n", page)
-		contactList, err := m.DestClient.ListContacts(page)
+		contactList, err := m.DestClient.ListContacts(startingAfter)
 		if err != nil {
 			fmt.Printf("Error fetching contacts page %d: %v\n", page, err)
 			break
@@ -251,9 +252,10 @@ func runAll(m *migration.Migrator) {
 			jobs <- contact
 		}
 
-		if contactList.Pages.Next == "" || page >= contactList.Pages.TotalPages {
+		if contactList.Pages.Next == nil || contactList.Pages.Next.StartingAfter == "" {
 			break
 		}
+		startingAfter = contactList.Pages.Next.StartingAfter
 		page++
 	}
 	close(jobs)

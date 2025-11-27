@@ -135,7 +135,7 @@ func TestListContacts(t *testing.T) {
 	client := NewClient("token")
 	client.BaseURL = server.URL
 
-	list, err := client.ListContacts(1)
+	list, err := client.ListContacts("")
 	if err != nil {
 		t.Fatalf("Expected no error, got %v", err)
 	}

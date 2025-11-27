@@ -1,7 +1,5 @@
 package intercom
 
-import "fmt"
-
 func (c *Client) SearchContacts(query SearchQuery) ([]Contact, error) {
 	// Search API uses pagination. We might need to fetch all pages if we want "first" or "all".
 	// The Ruby script uses `source_contacts.first` so maybe we just need the first page.
@@ -24,12 +22,12 @@ func (c *Client) SearchContacts(query SearchQuery) ([]Contact, error) {
 }
 
 // ListContacts fetches a single page of contacts
-func (c *Client) ListContacts(page int) (*ContactList, error) {
-	// Note: Intercom API for /contacts might use cursor or page.
-	// If it uses page param:
+func (c *Client) ListContacts(startingAfter string) (*ContactList, error) {
 	query := map[string]string{
 		"per_page": "150",
-		"page":     fmt.Sprintf("%d", page),
+	}
+	if startingAfter != "" {
+		query["starting_after"] = startingAfter
 	}
 	
 	var result ContactList

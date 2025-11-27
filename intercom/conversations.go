@@ -6,19 +6,20 @@ func (c *Client) SearchConversations(query SearchQuery) ([]Conversation, error) 
 	// We need to handle pagination to get ALL conversations for the user.
 	// The Ruby script iterates `source_conversations.each_with_index`.
 	// It implies it gets a list.
-	// I'll implement fetching all pages here.
+	// I'll implement fetching all pages here using cursor pagination.
 
 	var allConversations []Conversation
-	page := 1
-	totalPages := 1
+	var startingAfter string
 
-	for page <= totalPages {
+	for {
 		req := SearchRequest{
 			Query: &query,
 			Pagination: &Pagination{
 				PerPage: 150,
-				Page:    page,
 			},
+		}
+		if startingAfter != "" {
+			req.Pagination.StartingAfter = startingAfter
 		}
 
 		var result ConversationList
@@ -29,13 +30,10 @@ func (c *Client) SearchConversations(query SearchQuery) ([]Conversation, error) 
 
 		allConversations = append(allConversations, result.Conversations...)
 		
-		if result.Pages.TotalPages > 0 {
-			totalPages = result.Pages.TotalPages
-		}
-		if result.Pages.Next == "" || page >= totalPages {
+		if result.Pages.Next == nil || result.Pages.Next.StartingAfter == "" {
 			break
 		}
-		page++
+		startingAfter = result.Pages.Next.StartingAfter
 	}
 
 	return allConversations, nil
