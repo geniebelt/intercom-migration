@@ -273,7 +273,6 @@ func (m *Migrator) MigrateConversation(conversationID string, destUser intercom.
 				fmt.Printf("      Error adding user reply: %v\n", err)
 			}
 		}
-		time.Sleep(500 * time.Millisecond) // Rate limit respect
 	}
 
 	// Close conversation
